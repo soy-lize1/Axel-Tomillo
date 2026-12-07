@@ -1,153 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tomillo | Herbario Digital</title>
+<title>Tomillo - Planta Medicinal</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
-:root { --green: #3d4a3a; --light-green: #e9ede3; --yellow: #b08ac2; --cream: #f8f7ef; --text: #3c463b; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; }
-header { background: var(--green); color: white; padding: 20px 8%; display: flex; justify-content: space-between; align-items: center; }
-.logo { font-family: 'Playfair Display', serif; font-size: 23px; }
-nav a { color: white; text-decoration: none; margin-left: 22px; font-size: 14px; }
-nav a:hover { color: var(--yellow); }
-.hero { min-height: 520px; display: flex; align-items: center; padding: 65px 10%; gap: 45px; background: linear-gradient(110deg, #e9ede3, #f8f7ef); }
-.hero-text { flex: 1; }
-.tag { color: #7a6a8a; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
-h1, h2, h3 { font-family: 'Playfair Display', serif; }
-h1 { color: var(--green); font-size: clamp(42px, 6vw, 68px); line-height: 1.1; margin: 15px 0; }
-.hero p { max-width: 500px; margin-bottom: 25px; }
-.hero img { width: 43%; height: 370px; object-fit: cover; border-radius: 180px 180px 15px 15px; box-shadow: 15px 15px 0 #d8dfca; }
-.btn { display: inline-block; padding: 12px 25px; background: var(--green); color: white; border-radius: 30px; text-decoration: none; transition: .3s; }
-.btn:hover { background: #5a6b57; transform: translateY(-3px); }
-section { padding: 75px 10%; }
-.section-title { text-align: center; margin-bottom: 40px; }
-.section-title h2 { color: var(--green); font-size: 35px; }
-.section-title p { color: #788477; }
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
-.about img { width: 100%; height: 330px; object-fit: cover; border-radius: 12px; }
-.about h2 { color: var(--green); font-size: 32px; margin-bottom: 15px; }
-.info { background: var(--light-green); }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.card { background: white; padding: 27px; border-radius: 15px; transition: .3s; border-bottom: 4px solid #d5dfc9; }
-.card:hover { transform: translateY(-7px); box-shadow: 0 10px 25px #304b3815; }
-.card .icon { font-size: 32px; margin-bottom: 12px; }
-.card h3 { color: var(--green); margin-bottom: 10px; font-size: 21px; }
-.uses { background: #f1f0e6; }
-.uses-content { max-width: 850px; margin: auto; }
-.uses-content h3 { color: var(--green); margin: 20px 0 8px; }
-.warning { margin-top: 25px; padding: 20px; background: #f3eaff; border-left: 5px solid var(--yellow); border-radius: 8px; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-.gallery img { width: 100%; height: 240px; object-fit: cover; border-radius: 12px; transition: .3s; }
-.gallery img:hover { transform: scale(1.03); }
-footer { background: var(--green); color: white; text-align: center; padding: 35px 15px; }
-footer h2 { color: #d9c2e8; margin-bottom: 10px; }
-@media(max-width: 750px) {
-    header { flex-direction: column; gap: 12px; }
-    nav a { margin: 0 7px; font-size: 12px; }
-    .hero { flex-direction: column; text-align: center; }
-    .hero img { width: 90%; height: 300px; }
-    .about { grid-template-columns: 1fr; }
-    .cards, .gallery { grid-template-columns: 1fr; }
-    section { padding: 55px 7%; }
-}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial, sans-serif;background:#f6f4ec;color:#333;line-height:1.6}
+  header{background:#3d5a3f;color:white;text-align:center;padding:40px 20px}
+  header h1{font-size:45px}
+  header p{font-size:18px;opacity:.9}
+  nav{background:#2e4430;text-align:center;padding:12px}
+  nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
+  section{max-width:900px;margin:30px auto;background:white;padding:30px;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  h2{color:#3d5a3f;margin-bottom:12px;font-size:28px;border-left:6px solid #a882c2;padding-left:10px}
+  h3{color:#5a6e4e;margin-top:15px}
+  img{width:100%;height:280px;object-fit:cover;border-radius:12px;margin:12px 0}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:15px}
+  .card{background:#eef3e6;padding:18px;border-radius:12px;text-align:center}
+  .card span{font-size:35px}
+  ul{margin-left:20px;margin-top:10px}
+  li{margin-bottom:8px}
+  .aviso{background:#fff3d6;border-left:6px solid #e8bc50;padding:15px;border-radius:8px;margin-top:15px}
+  .galeria{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .galeria img{height:180px}
+  footer{background:#3d5a3f;color:white;text-align:center;padding:20px;margin-top:30px}
+  @media(max-width:600px){.cards,.galeria{grid-template-columns:1fr} header h1{font-size:32px}}
 </style>
 </head>
 <body>
 
 <header>
-    <div class="logo">🌿 Herbario Digital</div>
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#conocela">Conócela</a>
-        <a href="#propiedades">Propiedades</a>
-        <a href="#cuidados">Cuidados</a>
-    </nav>
+  <h1>🌿 Tomillo</h1>
+  <p><i>Thymus vulgaris</i> | Planta aromática y medicinal</p>
 </header>
 
-<main>
+<nav>
+  <a href="#como-es">¿Cómo es?</a>
+  <a href="#propiedades">Propiedades</a>
+  <a href="#usos">Usos medicinales</a>
+  <a href="#imagenes">Imágenes</a>
+</nav>
 
-<section class="hero" id="inicio">
-    <div class="hero-text">
-        <span class="tag">Flora medicinal · Planta 03</span>
-        <h1>Tomillo</h1>
-        <p>Una pequeña planta aromática que destaca por sus hojitas verdes, sus flores moradas y su aroma intenso. Su historia está llena de tradición, cocina, naturaleza y conocimiento.</p>
-        <a href="#conocela" class="btn">Descubrir planta →</a>
-    </div>
-    <img src="https://cdn11.bigcommerce.com/s-1ly92eod7l/images/stencil/960w/products/723/776/Product_Produce_Herb_Thyme__97218.1737080776.jpg?c=1" alt="Tomillo fresco">
+<!-- 1. CÓMO ES -->
+<section id="como-es">
+  <h2>🌱 ¿Cómo es el tomillo?</h2>
+  <img src="https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?q=80&w=1200&auto=format&fit=crop" alt="Tomillo fresco">
+  <p>El tomillo es una planta pequeña, aromática y muy resistente. Crece como un arbusto chiquito, de 15 a 30 cm de alto, con muchos tallos delgados.</p>
+  <ul>
+    <li><b>Hojas:</b> Pequeñas, ovaladas, de color verde grisáceo y con un aroma muy fuerte.</li>
+    <li><b>Tallo:</b> Delgado y leñoso en la base, se ramifica mucho.</li>
+    <li><b>Flores:</b> Pequeñas, de color morado, rosa o blanco, que salen en la punta de los tallos en primavera y verano.</li>
+    <li><b>Raíz:</b> Fuerte y profunda, por eso aguanta la sequía.</li>
+    <li><b>Dónde crece:</b> En lugares con mucho sol, tierra seca y bien drenada, como en el campo, jardines y macetas.</li>
+  </ul>
 </section>
 
-<section id="conocela">
-    <div class="about">
-        <img src="https://cdn.shopify.com/s/files/1/0924/0477/7240/files/1_1200x_401945d5-2f76-415b-8376-766ac1f4ecff.jpg?v=1765548434" alt="Tomillo en flor morada">
-        <div>
-            <span class="tag">Conocimiento botánico</span>
-            <h2>¿Qué es el tomillo?</h2>
-            <p>El tomillo, cuyo nombre científico es <i>Thymus vulgaris</i>, es una planta aromática perteneciente a la familia Lamiaceae.</p>
-            <p>Se encuentra en diferentes regiones del mundo, especialmente en el Mediterráneo, en laderas, jardines y terrenos secos donde crece de manera silvestre.</p>
-            <p>Es reconocida por sus tallos leñosos, sus hojas pequeñas y ovaladas y sus flores moradas o rosadas que atraen a las abejas.</p>
-        </div>
-    </div>
+<!-- 2. PROPIEDADES -->
+<section id="propiedades">
+  <h2>🧪 Propiedades del tomillo</h2>
+  <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?q=80&w=1200&auto=format&fit=crop" alt="Hierbas aromáticas">
+  <p>El tomillo tiene sustancias naturales que le dan su olor y sus beneficios:</p>
+  <div class="cards">
+    <div class="card"><span>🦠</span><h3>Antibacteriano</h3><p>Ayuda a combatir bacterias gracias al timol.</p></div>
+    <div class="card"><span>🍃</span><h3>Antiinflamatorio</h3><p>Ayuda a desinflamar y calmar irritaciones.</p></div>
+    <div class="card"><span>💨</span><h3>Expectorante</h3><p>Ayuda a expulsar la flema y respirar mejor.</p></div>
+    <div class="card"><span>🍽️</span><h3>Digestivo</h3><p>Ayuda a la digestión y a evitar gases.</p></div>
+    <div class="card"><span>🛡️</span><h3>Antioxidante</h3><p>Protege las células del cuerpo.</p></div>
+    <div class="card"><span>🌸</span><h3>Aromático</h3><p>Su aceite esencial tiene un aroma intenso y relajante.</p></div>
+  </div>
+  <h3>Componentes principales:</h3>
+  <p>Timol, carvacrol, flavonoides, vitamina C, hierro y aceites esenciales.</p>
 </section>
 
-<section class="info" id="propiedades">
-    <div class="section-title">
-        <span class="tag">Características principales</span>
-        <h2>Conoce sus propiedades</h2>
-        <p>Una planta aromática con diversas características naturales.</p>
-    </div>
-    <div class="cards">
-        <article class="card"><div class="icon">💜</div><h3>Flor</h3><p>Presenta flores pequeñas de color morado, rosa o blanco, agrupadas en la punta de los tallos durante la primavera y el verano.</p></article>
-        <article class="card"><div class="icon">🌱</div><h3>Hojas</h3><p>Son verdes, muy pequeñas, ovaladas y aromáticas. Crecen en pares a lo largo de los tallos.</p></article>
-        <article class="card"><div class="icon">🌿</div><h3>Tallo</h3><p>Posee tallos leñosos en la base y flexibles en la punta, que le permiten crecer como un pequeño arbusto y resistir la sequía.</p></article>
-        <article class="card"><div class="icon">🧪</div><h3>Componentes</h3><p>Contiene timol, carvacrol, flavonoides y aceites esenciales, entre otras sustancias que le dan su aroma y propiedades.</p></article>
-        <article class="card"><div class="icon">🍃</div><h3>Hábitat</h3><p>Crece en jardines, campos secos, laderas y otros espacios abiertos con mucho sol y suelos bien drenados.</p></article>
-        <article class="card"><div class="icon">🌍</div><h3>Importancia</h3><p>Sus flores proporcionan néctar para abejas y otros insectos polinizadores, además de ser una planta muy usada en la cocina.</p></article>
-    </div>
+<!-- 3. USOS MEDICINALES -->
+<section id="usos">
+  <h2>🍵 Usos medicinales</h2>
+  <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?q=80&w=1200&auto=format&fit=crop" alt="Té de hierbas">
+  <ul>
+    <li><b>Para la tos y gripa:</b> En té o infusión, ayuda a calmar la tos y a sacar la flema.</li>
+    <li><b>Para el dolor de garganta:</b> Se usa en gárgaras con agua tibia de tomillo.</li>
+    <li><b>Para la digestión:</b> Tomado después de comer, ayuda a que no caiga pesada la comida.</li>
+    <li><b>Para heridas leves:</b> Tradicionalmente se usaba para limpiar heridas por sus propiedades antibacterianas.</li>
+    <li><b>Para relajarse:</b> Su aroma en infusión o baño ayuda a relajarse.</li>
+    <li><b>En la cocina:</b> Se usa como condimento en sopas, carnes, verduras y salsas, y así también ayuda a la salud.</li>
+  </ul>
+
+  <h3>¿Cómo se prepara el té de tomillo?</h3>
+  <p>1. Pon a hervir 1 taza de agua.<br>
+    2. Agrega 1 cucharadita de hojas de tomillo secas o frescas.<br>
+    3. Tapa y deja reposar 5 minutos.<br>
+    4. Cuela y tómalo tibio. Puedes agregarle miel.</p>
+
+  <div class="aviso">
+    <b>⚠️ Importante:</b> Es una planta de uso tradicional, no sustituye un tratamiento médico. No se debe tomar en exceso, ni en embarazo, ni en niños pequeños sin consultar a un médico. Puede causar alergia en algunas personas.
+  </div>
 </section>
 
-<section class="uses" id="cuidados">
-    <div class="section-title">
-        <span class="tag">Tradición y naturaleza</span>
-        <h2>Usos medicinales tradicionales</h2>
-    </div>
-    <div class="uses-content">
-        <p>El tomillo ha sido utilizado tradicionalmente en diferentes culturas como parte de la medicina herbal y de la cocina. Sus hojas y flores se emplean en distintas preparaciones.</p>
-        <h3>🍵 Preparaciones tradicionales</h3>
-        <p>Sus hojas se utilizan para preparar infusiones. También se usan secas o frescas como condimento en sopas, guisos y ensaladas.</p>
-        <h3>🌿 Usos populares</h3>
-        <p>Tradicionalmente se ha relacionado con el bienestar respiratorio, digestivo y el alivio de la tos. Sin embargo, estos usos no significan que su eficacia para tratar enfermedades esté comprobada clínicamente.</p>
-        <h3>🌱 Cuidados y conservación</h3>
-        <p>Es una planta resistente que puede desarrollarse en suelos bien drenados y pobres. Necesita mucha luz solar, poco riego y podas ligeras para crecer adecuadamente.</p>
-        <div class="warning"><strong>⚠️ Importante:</strong> Aunque se utiliza en la medicina tradicional, no debe sustituir tratamientos médicos. Puede causar reacciones alérgicas y presentar interacciones con algunos medicamentos. Consulta a un profesional de salud antes de consumirla con fines medicinales.</div>
-    </div>
+<!-- 4. IMÁGENES -->
+<section id="imagenes">
+  <h2>📸 Imágenes del tomillo</h2>
+  <p>Así se ve el tomillo en diferentes formas: fresco, seco y en flor.</p>
+  <div class="galeria">
+    <img src="https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?q=80&w=800&auto=format&fit=crop" alt="Tomillo fresco">
+    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=800&auto=format&fit=crop" alt="Planta en el campo">
+    <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?q=80&w=800&auto=format&fit=crop" alt="Hierbas secas">
+  </div>
 </section>
-
-<section>
-    <div class="section-title">
-        <span class="tag">Galería natural</span>
-        <h2>La belleza del tomillo</h2>
-        <p>Pequeños detalles que hacen especial a esta planta.</p>
-    </div>
-    <div class="gallery">
-        <img src="https://cdn11.bigcommerce.com/s-1ly92eod7l/images/stencil/960w/products/723/776/Product_Produce_Herb_Thyme__97218.1737080776.jpg?c=1" alt="Tomillo fresco">
-        <img src="https://cdn.shopify.com/s/files/1/0924/0477/7240/files/1_1200x_401945d5-2f76-415b-8376-766ac1f4ecff.jpg?v=1765548434" alt="Tomillo con flores moradas">
-        <img src="https://earthorigin.com.mx/cdn/shop/files/image3434234.png?v=1749782017&width=1080" alt="Tomillo seco en ramo">
-    </div>
-</section>
-
-</main>
 
 <footer>
-    <h2>Herbario Digital 🌿</h2>
-    <p>Conocer la naturaleza es aprender a valorar la vida.</p>
-    <p>Proyecto Invernadero Digital · 2026</p>
-    <p>Planta: Tomillo · Thymus vulgaris</p>
+  <p>Herbario Digital 🌿 | Proyecto escolar</p>
+  <p>Planta: Tomillo · <i>Thymus vulgaris</i> · 2026</p>
 </footer>
 
 </body>
-    </html>
+</html>
